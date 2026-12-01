@@ -1,6 +1,8 @@
+import { useState } from 'react';
+import { View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { PaperProvider } from 'react-native-paper';
+import { PaperProvider, Text, Button } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Login from './src/screens/auth/Login';
 import ResponsavelInicio from './src/screens/responsavel/ResponsavelInicio';
@@ -10,35 +12,84 @@ import GestorInicio from './src/screens/gestor/GestorInicio';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
+  const [sessao, setSessao] = useState(null);
+
+  function sair() {
+    setSessao(null);
+  }
+
+  const perfil = sessao?.usuario?.perfil;
+
   return (
     <SafeAreaProvider>
       <PaperProvider>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="Login">
+          <Stack.Navigator>
 
-            <Stack.Screen
-              name="Login"
-              component={Login}
-              options={{ headerShown: false }}
-            />
+            {!sessao ? (
+              <Stack.Screen
+                name="Login"
+                options={{ headerShown: false }}
+              >
+                {(props) => (
+                  <Login {...props} onLogin={setSessao} />
+                )}
+              </Stack.Screen>
 
-            <Stack.Screen
-              name="ResponsavelInicio"
-              component={ResponsavelInicio}
-              options={{ title: 'Responsável' }}
-            />
+            ) : perfil === 'responsavel' ? (
+              <Stack.Screen
+                name="ResponsavelInicio"
+                options={{ title: 'Responsável' }}
+              >
+                {(props) => (
+                  <ResponsavelInicio
+                    {...props}
+                    sessao={sessao}
+                    onSair={sair}
+                  />
+                )}
+              </Stack.Screen>
 
-            <Stack.Screen
-              name="MedicoInicio"
-              component={MedicoInicio}
-              options={{ title: 'Médico' }}
-            />
+            ) : perfil === 'medico' ? (
+              <Stack.Screen
+                name="MedicoInicio"
+                options={{ title: 'Médico' }}
+              >
+                {(props) => (
+                  <MedicoInicio
+                    {...props}
+                    sessao={sessao}
+                    onSair={sair}
+                  />
+                )}
+              </Stack.Screen>
 
-            <Stack.Screen
-              name="GestorInicio"
-              component={GestorInicio}
-              options={{ title: 'Gestor' }}
-            />
+            ) : perfil === 'gestor' ? (
+              <Stack.Screen
+                name="GestorInicio"
+                options={{ title: 'Gestor' }}
+              >
+                {(props) => (
+                  <GestorInicio
+                    {...props}
+                    sessao={sessao}
+                    onSair={sair}
+                  />
+                )}
+              </Stack.Screen>
+
+            ) : (
+              <Stack.Screen name="PerfilNaoSuportado">
+                {() => (
+                  <View style={{ flex: 1, padding: 24, gap: 16 }}>
+                    <Text>Perfil ainda não suportado.</Text>
+                    <Button mode="contained" onPress={sair}>
+                      Sair
+                    </Button>
+                  </View>
+                )}
+              </Stack.Screen>
+            )}
 
           </Stack.Navigator>
         </NavigationContainer>
