@@ -1,12 +1,22 @@
 import { View, StyleSheet } from 'react-native';
 import { Text, Button } from 'react-native-paper';
 
-export default function ResponsavelInicio({ onSair }) {
+export default function ResponsavelInicio({
+  navigation,
+  onSair,
+}) {
   return (
     <View style={styles.container}>
       <Text variant="headlineMedium">
         Área do Responsável
       </Text>
+
+      <Button
+        mode="contained"
+        onPress={() => navigation.navigate('MinhaFamilia')}
+      >
+        Minha família
+      </Button>
 
       <Button mode="outlined" onPress={onSair}>
         Sair

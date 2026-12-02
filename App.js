@@ -1,13 +1,15 @@
-import { useState } from 'react';
-import { View } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { PaperProvider, Text, Button } from 'react-native-paper';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import Login from './src/screens/auth/Login';
-import ResponsavelInicio from './src/screens/responsavel/ResponsavelInicio';
-import MedicoInicio from './src/screens/medico/MedicoInicio';
-import GestorInicio from './src/screens/gestor/GestorInicio';
+import { useState } from "react";
+import { View } from "react-native";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { PaperProvider, Text, Button } from "react-native-paper";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import Login from "./src/screens/auth/Login";
+import Cadastro from "./src/screens/auth/Cadastro";
+import ResponsavelInicio from "./src/screens/responsavel/ResponsavelInicio";
+import MinhaFamilia from "./src/screens/responsavel/MinhaFamilia";
+import MedicoInicio from "./src/screens/medico/MedicoInicio";
+import GestorInicio from "./src/screens/gestor/GestorInicio";
 
 const Stack = createNativeStackNavigator();
 
@@ -25,59 +27,52 @@ export default function App() {
       <PaperProvider>
         <NavigationContainer>
           <Stack.Navigator>
-
             {!sessao ? (
-              <Stack.Screen
-                name="Login"
-                options={{ headerShown: false }}
-              >
+              <>
+                <Stack.Screen name="Login" options={{ headerShown: false }}>
+                  {(props) => <Login {...props} onLogin={setSessao} />}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="Cadastro"
+                  component={Cadastro}
+                  options={{ title: "Cadastro" }}
+                />
+              </>
+            ) : perfil === "responsavel" ? (
+              <>
+                <Stack.Screen
+                  name="ResponsavelInicio"
+                  options={{ title: "Responsável" }}
+                >
+                  {(props) => (
+                    <ResponsavelInicio
+                      {...props}
+                      sessao={sessao}
+                      onSair={sair}
+                    />
+                  )}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="MinhaFamilia"
+                  options={{ title: "Minha família" }}
+                >
+                  {(props) => <MinhaFamilia {...props} sessao={sessao} />}
+                </Stack.Screen>
+              </>
+            ) : perfil === "medico" ? (
+              <Stack.Screen name="MedicoInicio" options={{ title: "Médico" }}>
                 {(props) => (
-                  <Login {...props} onLogin={setSessao} />
+                  <MedicoInicio {...props} sessao={sessao} onSair={sair} />
                 )}
               </Stack.Screen>
-
-            ) : perfil === 'responsavel' ? (
-              <Stack.Screen
-                name="ResponsavelInicio"
-                options={{ title: 'Responsável' }}
-              >
+            ) : perfil === "gestor" ? (
+              <Stack.Screen name="GestorInicio" options={{ title: "Gestor" }}>
                 {(props) => (
-                  <ResponsavelInicio
-                    {...props}
-                    sessao={sessao}
-                    onSair={sair}
-                  />
+                  <GestorInicio {...props} sessao={sessao} onSair={sair} />
                 )}
               </Stack.Screen>
-
-            ) : perfil === 'medico' ? (
-              <Stack.Screen
-                name="MedicoInicio"
-                options={{ title: 'Médico' }}
-              >
-                {(props) => (
-                  <MedicoInicio
-                    {...props}
-                    sessao={sessao}
-                    onSair={sair}
-                  />
-                )}
-              </Stack.Screen>
-
-            ) : perfil === 'gestor' ? (
-              <Stack.Screen
-                name="GestorInicio"
-                options={{ title: 'Gestor' }}
-              >
-                {(props) => (
-                  <GestorInicio
-                    {...props}
-                    sessao={sessao}
-                    onSair={sair}
-                  />
-                )}
-              </Stack.Screen>
-
             ) : (
               <Stack.Screen name="PerfilNaoSuportado">
                 {() => (
@@ -90,7 +85,6 @@ export default function App() {
                 )}
               </Stack.Screen>
             )}
-
           </Stack.Navigator>
         </NavigationContainer>
       </PaperProvider>

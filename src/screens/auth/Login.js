@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { Text, TextInput, Button } from "react-native-paper";
 import { apiRequest } from "../../services/api";
 
-export default function Login({ onLogin }) {
+export default function Login({ onLogin, navigation }) {
   const [nomeUsuario, setNomeUsuario] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -87,6 +87,14 @@ export default function Login({ onLogin }) {
         disabled={carregando}
       >
         Entrar
+      </Button>
+
+      <Button
+        mode="text"
+        onPress={() => navigation.navigate("Cadastro")}
+        disabled={carregando}
+      >
+        Ainda não tem conta? Cadastre-se
       </Button>
     </View>
   );
