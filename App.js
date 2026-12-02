@@ -8,6 +8,10 @@ import Login from "./src/screens/auth/Login";
 import Cadastro from "./src/screens/auth/Cadastro";
 import ResponsavelInicio from "./src/screens/responsavel/ResponsavelInicio";
 import MinhaFamilia from "./src/screens/responsavel/MinhaFamilia";
+import BuscarProfissionais from "./src/screens/responsavel/BuscarProfissionais";
+import HorariosProfissional from "./src/screens/responsavel/HorariosProfissional";
+import SelecionarPaciente from "./src/screens/responsavel/SelecionarPaciente";
+import RevisarSolicitacao from "./src/screens/responsavel/RevisarSolicitacao";
 import MedicoInicio from "./src/screens/medico/MedicoInicio";
 import GestorInicio from "./src/screens/gestor/GestorInicio";
 
@@ -59,6 +63,38 @@ export default function App() {
                   options={{ title: "Minha família" }}
                 >
                   {(props) => <MinhaFamilia {...props} sessao={sessao} />}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="BuscarProfissionais"
+                  options={{ title: "Buscar profissionais" }}
+                >
+                  {(props) => (
+                    <BuscarProfissionais {...props} sessao={sessao} />
+                  )}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="HorariosProfissional"
+                  options={{ title: "Horários do profissional" }}
+                >
+                  {(props) => (
+                    <HorariosProfissional {...props} sessao={sessao} />
+                  )}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="SelecionarPaciente"
+                  options={{ title: "Selecionar paciente" }}
+                >
+                  {(props) => <SelecionarPaciente {...props} sessao={sessao} />}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="RevisarSolicitacao"
+                  options={{ title: "Revisar solicitação" }}
+                >
+                  {(props) => <RevisarSolicitacao {...props} sessao={sessao} />}
                 </Stack.Screen>
               </>
             ) : perfil === "medico" ? (
