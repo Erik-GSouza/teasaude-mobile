@@ -3,6 +3,7 @@ import { View, StyleSheet, FlatList } from "react-native";
 import { Text, Button, Card, ActivityIndicator } from "react-native-paper";
 
 import { apiRequest } from "../../services/api";
+import { cores } from "../../tema";
 
 export default function HorariosProfissional({ route, sessao, navigation }) {
   const { medico } = route.params;
@@ -71,21 +72,27 @@ export default function HorariosProfissional({ route, sessao, navigation }) {
     setHorarioSelecionado(null);
   }
 
+  function ehSelecionado(item) {
+    return (
+      Boolean(horarioSelecionado) &&
+      (horarioSelecionado._id ?? horarioSelecionado.id) === (item._id ?? item.id)
+    );
+  }
+
   return (
     <View style={styles.container}>
-      <Card>
-        <Card.Content style={styles.cartao}>
-          <Text variant="headlineSmall">{medico.nomeCompleto}</Text>
+      <View style={styles.hero}>
+        <Text style={styles.heroEtiqueta}>PROFISSIONAL</Text>
+        <Text style={styles.heroTitulo}>{medico.nomeCompleto}</Text>
+        <Text style={styles.heroTexto}>{medico.especialidade}</Text>
+        <Text style={styles.heroTexto}>
+          {medico.instituicaoId?.nomePublico || "Clínica não informada"}
+        </Text>
+      </View>
 
-          <Text>Especialidade: {medico.especialidade}</Text>
-
-          <Text>
-            Clínica: {medico.instituicaoId?.nomePublico || "Não informada"}
-          </Text>
-        </Card.Content>
-      </Card>
-
-      <Text variant="titleLarge">Horários disponíveis</Text>
+      <Text variant="titleLarge" style={styles.titulo}>
+        Horários disponíveis
+      </Text>
 
       <Button mode="outlined" onPress={carregarHorarios} disabled={carregando}>
         Atualizar horários
@@ -104,37 +111,27 @@ export default function HorariosProfissional({ route, sessao, navigation }) {
             <Card
               mode="outlined"
               style={
-                horarioSelecionado &&
-                (horarioSelecionado._id ?? horarioSelecionado.id) ===
-                  (item._id ?? item.id)
+                ehSelecionado(item)
                   ? styles.cartaoSelecionado
-                  : undefined
+                  : styles.cartaoHorario
               }
             >
               <Card.Content style={styles.cartao}>
-                <Text variant="titleMedium">{formatarData(item.inicio)}</Text>
+                <Text variant="titleMedium" style={styles.titulo}>
+                  {formatarData(item.inicio)}
+                </Text>
 
-                <Text>
+                <Text style={styles.horas}>
                   {formatarHora(item.inicio)} até {formatarHora(item.fim)}
                 </Text>
               </Card.Content>
 
               <Card.Actions>
                 <Button
-                  mode={
-                    horarioSelecionado &&
-                    (horarioSelecionado._id ?? horarioSelecionado.id) ===
-                      (item._id ?? item.id)
-                      ? "contained"
-                      : "text"
-                  }
+                  mode={ehSelecionado(item) ? "contained" : "outlined"}
                   onPress={() => selecionarHorario(item)}
                 >
-                  {horarioSelecionado &&
-                  (horarioSelecionado._id ?? horarioSelecionado.id) ===
-                    (item._id ?? item.id)
-                    ? "Selecionado"
-                    : "Selecionar"}
+                  {ehSelecionado(item) ? "Selecionado" : "Selecionar"}
                 </Button>
               </Card.Actions>
             </Card>
@@ -146,14 +143,13 @@ export default function HorariosProfissional({ route, sessao, navigation }) {
       )}
 
       {horarioSelecionado && (
-        <Card mode="outlined">
+        <Card mode="outlined" style={styles.resumo}>
           <Card.Content style={styles.cartao}>
-            <Text variant="titleMedium">Horário selecionado</Text>
+            <Text style={styles.etiquetaEscura}>HORÁRIO SELECIONADO</Text>
 
-            <Text>Data: {formatarData(horarioSelecionado.inicio)}</Text>
-
-            <Text>
-              Horário: {formatarHora(horarioSelecionado.inicio)}
+            <Text variant="titleMedium" style={styles.titulo}>
+              {formatarData(horarioSelecionado.inicio)}, {" "}
+              {formatarHora(horarioSelecionado.inicio)}
               {" até "}
               {formatarHora(horarioSelecionado.fim)}
             </Text>
@@ -183,20 +179,63 @@ export default function HorariosProfissional({ route, sessao, navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 16,
+    padding: 16,
+    gap: 12,
+    backgroundColor: cores.fundo,
+  },
+  hero: {
+    backgroundColor: cores.titulo,
+    borderRadius: 16,
+    padding: 20,
+    gap: 4,
+  },
+  heroEtiqueta: {
+    color: "#BFE3D6",
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  heroTitulo: {
+    color: "#FFFFFF",
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+  heroTexto: {
+    color: "#E1F1E9",
+  },
+  titulo: {
+    color: cores.titulo,
+    fontWeight: "bold",
   },
   lista: {
     gap: 12,
+    paddingBottom: 12,
   },
   cartao: {
     gap: 8,
   },
-  erro: {
-    color: "#B00020",
+  cartaoHorario: {
+    backgroundColor: cores.cartao,
   },
   cartaoSelecionado: {
-    borderColor: "#15803d",
+    backgroundColor: cores.destaque,
+    borderColor: cores.botao,
     borderWidth: 2,
+  },
+  horas: {
+    color: cores.texto,
+  },
+  resumo: {
+    backgroundColor: cores.cartao,
+    borderColor: cores.botao,
+  },
+  etiquetaEscura: {
+    color: cores.botao,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  erro: {
+    color: "#B00020",
   },
 });

@@ -6,9 +6,11 @@ import {
   Card,
   ActivityIndicator,
   TextInput,
+  Avatar,
 } from "react-native-paper";
 
 import { apiRequest } from "../../services/api";
+import { cores } from "../../tema";
 
 export default function MinhaFamilia({ sessao }) {
   const [pacientes, setPacientes] = useState([]);
@@ -169,25 +171,32 @@ export default function MinhaFamilia({ sessao }) {
 
   return (
     <View style={styles.container}>
-      <Text variant="headlineMedium">Minha família</Text>
+      <View style={styles.hero}>
+        <Text style={styles.heroEtiqueta}>FAMÍLIA</Text>
+        <Text style={styles.heroTitulo}>Minha família</Text>
+        <Text style={styles.heroTexto}>
+          Gerencie os pacientes vinculados à sua conta.
+        </Text>
+      </View>
 
-      <Text>Gerencie os pacientes vinculados à sua conta.</Text>
+      <View style={styles.botoes}>
+        <Button
+          mode="contained"
+          onPress={abrirFormulario}
+          disabled={formularioAberto || salvando || carregando}
+          style={styles.botaoPrincipal}
+        >
+          Adicionar paciente
+        </Button>
 
-      <Button
-        mode="contained"
-        onPress={abrirFormulario}
-        disabled={formularioAberto || salvando || carregando}
-      >
-        Adicionar paciente
-      </Button>
-
-      <Button
-        mode="outlined"
-        onPress={carregarPacientes}
-        disabled={carregando || salvando}
-      >
-        Atualizar
-      </Button>
+        <Button
+          mode="outlined"
+          onPress={carregarPacientes}
+          disabled={carregando || salvando}
+        >
+          Atualizar
+        </Button>
+      </View>
 
       {sucesso ? <Text style={styles.sucesso}>{sucesso}</Text> : null}
 
@@ -206,7 +215,10 @@ export default function MinhaFamilia({ sessao }) {
             formularioAberto ? (
               <Card style={styles.formulario}>
                 <Card.Content style={styles.cartao}>
-                  <Text variant="titleLarge">
+                  <Text style={styles.heroEtiquetaEscura}>
+                    {editandoId !== null ? "EDIÇÃO" : "NOVO CADASTRO"}
+                  </Text>
+                  <Text variant="titleLarge" style={styles.titulo}>
                     {editandoId !== null ? "Editar paciente" : "Novo paciente"}
                   </Text>
 
@@ -255,13 +267,22 @@ export default function MinhaFamilia({ sessao }) {
             ) : null
           }
           renderItem={({ item }) => (
-            <Card>
-              <Card.Content style={styles.cartao}>
-                <Text variant="titleLarge">{item.nomeCompleto}</Text>
-
-                <Text>
-                  Nascimento: {formatarNascimento(item.dataNascimento)}
-                </Text>
+            <Card style={styles.cartaoPaciente}>
+              <Card.Content style={styles.linhaPaciente}>
+                <Avatar.Text
+                  size={44}
+                  label={(item.nomeCompleto?.trim()?.[0] ?? "?").toUpperCase()}
+                  style={styles.avatar}
+                  color={cores.titulo}
+                />
+                <View style={styles.dadosPaciente}>
+                  <Text variant="titleMedium" style={styles.titulo}>
+                    {item.nomeCompleto}
+                  </Text>
+                  <Text style={styles.nascimento}>
+                    Nascimento: {formatarNascimento(item.dataNascimento)}
+                  </Text>
+                </View>
               </Card.Content>
 
               <Card.Actions>
@@ -286,22 +307,80 @@ export default function MinhaFamilia({ sessao }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 16,
+    padding: 16,
+    gap: 12,
+    backgroundColor: cores.fundo,
+  },
+  hero: {
+    backgroundColor: cores.titulo,
+    borderRadius: 16,
+    padding: 20,
+    gap: 4,
+  },
+  heroEtiqueta: {
+    color: "#BFE3D6",
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  heroEtiquetaEscura: {
+    color: cores.botao,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  heroTitulo: {
+    color: "#FFFFFF",
+    fontSize: 26,
+    fontWeight: "bold",
+  },
+  heroTexto: {
+    color: "#E1F1E9",
+  },
+  botoes: {
+    gap: 8,
+  },
+  botaoPrincipal: {
+    marginTop: 0,
   },
   lista: {
     gap: 12,
+    paddingBottom: 24,
   },
   cartao: {
     gap: 8,
+  },
+  titulo: {
+    color: cores.titulo,
+    fontWeight: "bold",
+  },
+  cartaoPaciente: {
+    backgroundColor: cores.cartao,
+  },
+  linhaPaciente: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  avatar: {
+    backgroundColor: cores.destaque,
+  },
+  dadosPaciente: {
+    flex: 1,
+    gap: 2,
+  },
+  nascimento: {
+    color: cores.texto,
   },
   erro: {
     color: "#B00020",
   },
   formulario: {
     marginBottom: 12,
+    backgroundColor: cores.cartao,
   },
   sucesso: {
     color: "#15803d",
+    fontWeight: "bold",
   },
 });

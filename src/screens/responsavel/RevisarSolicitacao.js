@@ -1,8 +1,9 @@
-import { ScrollView, StyleSheet, Alert } from "react-native";
+import { ScrollView, StyleSheet, Alert, View } from "react-native";
 import { useState } from "react";
 import { apiRequest } from "../../services/api";
 import { Text, Button, Card, Divider } from "react-native-paper";
 import { usePreventRemove } from "@react-navigation/native";
+import { cores } from "../../tema";
 
 export default function RevisarSolicitacao({ route, navigation, sessao }) {
   const { medico, horario, paciente } = route.params;
@@ -82,45 +83,57 @@ export default function RevisarSolicitacao({ route, navigation, sessao }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text variant="headlineMedium">Revisar solicitação</Text>
+      <View style={styles.hero}>
+        <Text style={styles.heroEtiqueta}>ÚLTIMO PASSO</Text>
+        <Text style={styles.heroTitulo}>Revisar solicitação</Text>
+        <Text style={styles.heroTexto}>
+          Confira os dados antes de solicitar o atendimento.
+        </Text>
+      </View>
 
-      <Text>Confira os dados antes de solicitar o atendimento.</Text>
-
-      <Card>
+      <Card style={styles.cartaoBranco}>
         <Card.Content style={styles.cartao}>
-          <Text variant="titleLarge">Profissional</Text>
+          <Text style={styles.etiqueta}>PROFISSIONAL</Text>
 
-          <Text>{medico.nomeCompleto}</Text>
+          <Text variant="titleMedium" style={styles.titulo}>
+            {medico.nomeCompleto}
+          </Text>
 
-          <Text>Especialidade: {medico.especialidade}</Text>
+          <Text style={styles.texto}>Especialidade: {medico.especialidade}</Text>
 
-          <Text>
+          <Text style={styles.texto}>
             Clínica: {medico.instituicaoId?.nomePublico || "Não informada"}
           </Text>
 
           <Divider />
 
-          <Text variant="titleLarge">Data e horário</Text>
+          <Text style={styles.etiqueta}>DATA E HORÁRIO</Text>
 
-          <Text>Data: {formatarData(horario.inicio)}</Text>
+          <Text variant="titleMedium" style={styles.titulo}>
+            {formatarData(horario.inicio)}
+          </Text>
 
-          <Text>Início: {formatarHora(horario.inicio)}</Text>
+          <Text style={styles.texto}>Início: {formatarHora(horario.inicio)}</Text>
 
-          <Text>Término: {formatarHora(horario.fim)}</Text>
+          <Text style={styles.texto}>Término: {formatarHora(horario.fim)}</Text>
 
           <Divider />
 
-          <Text variant="titleLarge">Paciente</Text>
+          <Text style={styles.etiqueta}>PACIENTE</Text>
 
-          <Text>{paciente.nomeCompleto}</Text>
+          <Text variant="titleMedium" style={styles.titulo}>
+            {paciente.nomeCompleto}
+          </Text>
         </Card.Content>
       </Card>
 
-      <Card mode="outlined">
+      <Card mode="outlined" style={styles.cartaoInfo}>
         <Card.Content style={styles.cartao}>
-          <Text variant="titleMedium">Como funciona?</Text>
+          <Text variant="titleMedium" style={styles.titulo}>
+            Como funciona?
+          </Text>
 
-          <Text>
+          <Text style={styles.texto}>
             Após o envio, sua solicitação ficará aguardando a confirmação da
             clínica.
           </Text>
@@ -139,7 +152,7 @@ export default function RevisarSolicitacao({ route, navigation, sessao }) {
 
               <Text style={styles.sucesso}>Status: Aguardando resposta</Text>
 
-              <Text>Aguarde a confirmação da clínica.</Text>
+              <Text style={styles.texto}>Aguarde a confirmação da clínica.</Text>
             </Card.Content>
           </Card>
 
@@ -149,7 +162,7 @@ export default function RevisarSolicitacao({ route, navigation, sessao }) {
         </>
       ) : conflito ? (
         <>
-          <Text>
+          <Text style={styles.texto}>
             Atualize os horários disponíveis e escolha novamente o atendimento.
           </Text>
 
@@ -183,19 +196,62 @@ export default function RevisarSolicitacao({ route, navigation, sessao }) {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 24,
+    padding: 16,
     gap: 16,
+    backgroundColor: cores.fundo,
+  },
+  hero: {
+    backgroundColor: cores.titulo,
+    borderRadius: 16,
+    padding: 20,
+    gap: 4,
+  },
+  heroEtiqueta: {
+    color: "#BFE3D6",
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  heroTitulo: {
+    color: "#FFFFFF",
+    fontSize: 26,
+    fontWeight: "bold",
+  },
+  heroTexto: {
+    color: "#E1F1E9",
+  },
+  cartaoBranco: {
+    backgroundColor: cores.cartao,
+  },
+  cartaoInfo: {
+    backgroundColor: cores.destaque,
+    borderColor: cores.destaque,
   },
   cartao: {
-    gap: 12,
+    gap: 10,
+  },
+  etiqueta: {
+    color: cores.botao,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  titulo: {
+    color: cores.titulo,
+    fontWeight: "bold",
+  },
+  texto: {
+    color: cores.texto,
   },
   erro: {
     color: "#B00020",
   },
   sucesso: {
     color: "#15803d",
+    fontWeight: "bold",
   },
   cartaoSucesso: {
+    backgroundColor: "#E7F6EC",
     borderColor: "#15803d",
     borderWidth: 2,
   },
