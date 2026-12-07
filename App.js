@@ -12,6 +12,8 @@ import BuscarProfissionais from "./src/screens/responsavel/BuscarProfissionais";
 import HorariosProfissional from "./src/screens/responsavel/HorariosProfissional";
 import SelecionarPaciente from "./src/screens/responsavel/SelecionarPaciente";
 import RevisarSolicitacao from "./src/screens/responsavel/RevisarSolicitacao";
+import MeusAgendamentos from "./src/screens/responsavel/MeusAgendamentos";
+import DetalheAgendamento from "./src/screens/responsavel/DetalheAgendamento";
 import MedicoInicio from "./src/screens/medico/MedicoInicio";
 import GestorInicio from "./src/screens/gestor/GestorInicio";
 import AgendaGestor from "./src/screens/gestor/AgendaGestor";
@@ -97,6 +99,19 @@ export default function App() {
                   options={{ title: "Revisar solicitação" }}
                 >
                   {(props) => <RevisarSolicitacao {...props} sessao={sessao} />}
+                </Stack.Screen>
+                                <Stack.Screen
+                  name="MeusAgendamentos"
+                  options={{ title: "Meus agendamentos" }}
+                >
+                  {(props) => <MeusAgendamentos {...props} sessao={sessao} />}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="DetalheAgendamento"
+                  options={{ title: "Detalhe do agendamento" }}
+                >
+                  {(props) => <DetalheAgendamento {...props} sessao={sessao} />}
                 </Stack.Screen>
               </>
             ) : perfil === "medico" ? (
