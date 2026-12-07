@@ -14,6 +14,8 @@ import SelecionarPaciente from "./src/screens/responsavel/SelecionarPaciente";
 import RevisarSolicitacao from "./src/screens/responsavel/RevisarSolicitacao";
 import MedicoInicio from "./src/screens/medico/MedicoInicio";
 import GestorInicio from "./src/screens/gestor/GestorInicio";
+import AgendaGestor from "./src/screens/gestor/AgendaGestor";
+import ProfissionaisGestor from "./src/screens/gestor/ProfissionaisGestor";
 
 const Stack = createNativeStackNavigator();
 
@@ -104,11 +106,27 @@ export default function App() {
                 )}
               </Stack.Screen>
             ) : perfil === "gestor" ? (
-              <Stack.Screen name="GestorInicio" options={{ title: "Gestor" }}>
-                {(props) => (
-                  <GestorInicio {...props} sessao={sessao} onSair={sair} />
-                )}
-              </Stack.Screen>
+              <>
+                <Stack.Screen name="GestorInicio" options={{ title: "Gestor" }}>
+                  {(props) => (
+                    <GestorInicio {...props} sessao={sessao} onSair={sair} />
+                  )}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="AgendaGestor"
+                  options={{ title: "Solicitações e agenda" }}
+                >
+                  {(props) => <AgendaGestor {...props} sessao={sessao} />}
+                </Stack.Screen>
+
+                <Stack.Screen
+                  name="ProfissionaisGestor"
+                  options={{ title: "Profissionais" }}
+                >
+                  {(props) => <ProfissionaisGestor {...props} sessao={sessao} />}
+                </Stack.Screen>
+              </>
             ) : (
               <Stack.Screen name="PerfilNaoSuportado">
                 {() => (
