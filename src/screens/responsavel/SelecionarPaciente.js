@@ -1,8 +1,15 @@
 import { useState, useEffect } from "react";
 import { View, StyleSheet, FlatList } from "react-native";
-import { Text, Button, Card, ActivityIndicator } from "react-native-paper";
+import {
+  Text,
+  Button,
+  Card,
+  ActivityIndicator,
+  Avatar,
+} from "react-native-paper";
 
 import { apiRequest } from "../../services/api";
+import { cores } from "../../tema";
 
 export default function SelecionarPaciente({ route, sessao, navigation }) {
   const { medico, horario } = route.params;
@@ -51,17 +58,17 @@ export default function SelecionarPaciente({ route, sessao, navigation }) {
 
   return (
     <View style={styles.container}>
-      <Card>
-        <Card.Content style={styles.cartao}>
-          <Text variant="titleMedium">Atendimento escolhido</Text>
+      <View style={styles.hero}>
+        <Text style={styles.heroEtiqueta}>ATENDIMENTO ESCOLHIDO</Text>
+        <Text style={styles.heroTitulo}>{medico.nomeCompleto}</Text>
+        <Text style={styles.heroTexto}>
+          {new Date(horario.inicio).toLocaleString("pt-BR")}
+        </Text>
+      </View>
 
-          <Text>{medico.nomeCompleto}</Text>
-
-          <Text>{new Date(horario.inicio).toLocaleString("pt-BR")}</Text>
-        </Card.Content>
-      </Card>
-
-      <Text variant="titleLarge">Quem receberá o atendimento?</Text>
+      <Text variant="titleLarge" style={styles.titulo}>
+        Quem receberá o atendimento?
+      </Text>
 
       <Button mode="outlined" onPress={carregarPacientes} disabled={carregando}>
         Atualizar pacientes
@@ -85,19 +92,30 @@ export default function SelecionarPaciente({ route, sessao, navigation }) {
             return (
               <Card
                 mode="outlined"
-                style={selecionado ? styles.cartaoSelecionado : undefined}
+                style={
+                  selecionado ? styles.cartaoSelecionado : styles.cartaoPaciente
+                }
               >
-                <Card.Content style={styles.cartao}>
-                  <Text variant="titleMedium">{item.nomeCompleto}</Text>
-
-                  <Text>
-                    Nascimento: {formatarNascimento(item.dataNascimento)}
-                  </Text>
+                <Card.Content style={styles.linha}>
+                  <Avatar.Text
+                    size={44}
+                    label={(item.nomeCompleto?.trim()?.[0] ?? "?").toUpperCase()}
+                    style={selecionado ? styles.avatarSelecionado : styles.avatar}
+                    color={cores.titulo}
+                  />
+                  <View style={styles.dados}>
+                    <Text variant="titleMedium" style={styles.titulo}>
+                      {item.nomeCompleto}
+                    </Text>
+                    <Text style={styles.texto}>
+                      Nascimento: {formatarNascimento(item.dataNascimento)}
+                    </Text>
+                  </View>
                 </Card.Content>
 
                 <Card.Actions>
                   <Button
-                    mode={selecionado ? "contained" : "text"}
+                    mode={selecionado ? "contained" : "outlined"}
                     onPress={() => setPacienteSelecionado(item)}
                   >
                     {selecionado ? "Selecionado" : "Selecionar"}
@@ -113,11 +131,13 @@ export default function SelecionarPaciente({ route, sessao, navigation }) {
       )}
 
       {pacienteSelecionado && (
-        <Card mode="outlined">
+        <Card mode="outlined" style={styles.resumo}>
           <Card.Content style={styles.cartao}>
-            <Text variant="titleMedium">Paciente selecionado</Text>
+            <Text style={styles.etiquetaEscura}>PACIENTE SELECIONADO</Text>
 
-            <Text>{pacienteSelecionado.nomeCompleto}</Text>
+            <Text variant="titleMedium" style={styles.titulo}>
+              {pacienteSelecionado.nomeCompleto}
+            </Text>
 
             <Button
               mode="contained"
@@ -145,18 +165,76 @@ export default function SelecionarPaciente({ route, sessao, navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 16,
+    padding: 16,
+    gap: 12,
+    backgroundColor: cores.fundo,
+  },
+  hero: {
+    backgroundColor: cores.titulo,
+    borderRadius: 16,
+    padding: 20,
+    gap: 4,
+  },
+  heroEtiqueta: {
+    color: "#BFE3D6",
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
+  },
+  heroTitulo: {
+    color: "#FFFFFF",
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+  heroTexto: {
+    color: "#E1F1E9",
+  },
+  titulo: {
+    color: cores.titulo,
+    fontWeight: "bold",
+  },
+  texto: {
+    color: cores.texto,
   },
   lista: {
     gap: 12,
+    paddingBottom: 12,
   },
   cartao: {
     gap: 8,
   },
+  linha: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  dados: {
+    flex: 1,
+    gap: 2,
+  },
+  avatar: {
+    backgroundColor: cores.destaque,
+  },
+  avatarSelecionado: {
+    backgroundColor: "#FFFFFF",
+  },
+  cartaoPaciente: {
+    backgroundColor: cores.cartao,
+  },
   cartaoSelecionado: {
-    borderColor: "#15803d",
+    backgroundColor: cores.destaque,
+    borderColor: cores.botao,
     borderWidth: 2,
+  },
+  resumo: {
+    backgroundColor: cores.cartao,
+    borderColor: cores.botao,
+  },
+  etiquetaEscura: {
+    color: cores.botao,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
   },
   erro: {
     color: "#B00020",
