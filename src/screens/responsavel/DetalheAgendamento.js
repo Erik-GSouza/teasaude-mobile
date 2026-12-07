@@ -4,7 +4,8 @@ import { useFocusEffect } from "@react-navigation/native";
 import { Text, Button, Card, ActivityIndicator } from "react-native-paper";
 
 import { apiRequest } from "../../services/api";
-import { textoStatus, formatarDataHora } from "./agendamentoUtils";
+import { formatarDataHora } from "./agendamentoUtils";
+import StatusChip from "../../componentes/StatusChip";
 
 const UMA_HORA = 60 * 60 * 1000;
 
@@ -84,33 +85,64 @@ export default function DetalheAgendamento({ route, sessao }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      {carregando && !agendamento ? <ActivityIndicator animating={true} /> : null}
-
-      {sucesso ? <Text style={styles.sucesso}>{sucesso}</Text> : null}
-      {erro ? <Text style={styles.erro}>{erro}</Text> : null}
+      {carregando && !agendamento ? (
+        <ActivityIndicator style={styles.carregando} />
+      ) : null}
 
       {agendamento ? (
-        <Card>
-          <Card.Content style={styles.cartao}>
-            <Text variant="titleLarge">{textoStatus(agendamento.status)}</Text>
-            <Text>Paciente: {agendamento.pacienteId?.nomeCompleto ?? "-"}</Text>
-            <Text>Profissional: {agendamento.medicoId?.nomeCompleto ?? "-"}</Text>
-            <Text>Especialidade: {agendamento.medicoId?.especialidade ?? "-"}</Text>
-            <Text>Clínica: {agendamento.instituicaoId?.nomePublico ?? "-"}</Text>
-            <Text>Data e hora: {formatarDataHora(agendamento.dataHora)}</Text>
+        <Card style={styles.cartao}>
+          <Card.Content>
+            <StatusChip status={agendamento.status} />
+
+            <Text style={styles.rotulo}>Paciente</Text>
+            <Text variant="titleMedium">
+              {agendamento.pacienteId?.nomeCompleto ?? "-"}
+            </Text>
+
+            <Text style={styles.rotulo}>Profissional</Text>
+            <Text variant="titleMedium">
+              {agendamento.medicoId?.nomeCompleto ?? "-"}
+            </Text>
+
+            <Text style={styles.rotulo}>Especialidade</Text>
+            <Text>{agendamento.medicoId?.especialidade ?? "-"}</Text>
+
+            <Text style={styles.rotulo}>Clínica</Text>
+            <Text>{agendamento.instituicaoId?.nomePublico ?? "-"}</Text>
+
+            <Text style={styles.rotulo}>Data e hora</Text>
+            <Text variant="titleMedium" style={styles.negrito}>
+              {formatarDataHora(agendamento.dataHora)}
+            </Text>
+
             {agendamento.motivo ? (
-              <Text>Motivo: {agendamento.motivo}</Text>
+              <>
+                <Text style={styles.rotulo}>Motivo</Text>
+                <Text>{agendamento.motivo}</Text>
+              </>
             ) : null}
           </Card.Content>
         </Card>
       ) : null}
 
+      {menos24h ? (
+        <Text style={styles.aviso}>
+          Faltam menos de 24 horas para a consulta. Para cancelar, fale com a
+          clínica.
+        </Text>
+      ) : null}
+
+      {sucesso ? <Text style={styles.sucesso}>{sucesso}</Text> : null}
+      {erro ? <Text style={styles.erro}>{erro}</Text> : null}
+
       {podeCancelar ? (
         <Button
           mode="contained"
+          buttonColor="#B3261E"
           onPress={confirmarCancelamento}
           loading={cancelando}
           disabled={cancelando}
+          style={styles.botao}
         >
           {agendamento.status === "pendente"
             ? "Retirar pedido"
@@ -118,17 +150,11 @@ export default function DetalheAgendamento({ route, sessao }) {
         </Button>
       ) : null}
 
-      {menos24h ? (
-        <Text>
-          Faltam menos de 24 horas para a consulta. Para cancelar, fale com a
-          clínica.
-        </Text>
-      ) : null}
-
       <Button
         mode="outlined"
         onPress={carregar}
-        disabled={carregando || cancelando}
+        disabled={carregando}
+        style={styles.botao}
       >
         Atualizar
       </Button>
@@ -137,8 +163,13 @@ export default function DetalheAgendamento({ route, sessao }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 24, gap: 16 },
-  cartao: { gap: 8 },
-  erro: { color: "#B00020" },
-  sucesso: { color: "#15803d" },
+  container: { padding: 16, gap: 12 },
+  carregando: { marginTop: 24 },
+  cartao: { backgroundColor: "#FFFFFF" },
+  rotulo: { marginTop: 12, color: "#6B8F88", fontSize: 12 },
+  negrito: { fontWeight: "bold" },
+  aviso: { color: "#8A5A00", backgroundColor: "#FFF3D6", padding: 12, borderRadius: 8 },
+  sucesso: { color: "#0E746A", fontWeight: "bold" },
+  erro: { color: "#B3261E" },
+  botao: { marginTop: 4 },
 });

@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { Text, TextInput, Button } from "react-native-paper";
 import { apiRequest } from "../../services/api";
+import Marca from "../../componentes/Marca";
+import { cores } from "../../tema";
 
 export default function Login({ onLogin, navigation }) {
   const [nomeUsuario, setNomeUsuario] = useState("");
@@ -54,67 +56,98 @@ export default function Login({ onLogin, navigation }) {
   }
 
   return (
-    <View style={styles.container}>
-      <Text variant="headlineLarge" style={styles.titulo}>
-        TeaSaude
-      </Text>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Marca />
 
-      <Text style={styles.subtitulo}>Entre na sua conta</Text>
+      <View style={styles.hero}>
+        <Text style={styles.heroEtiqueta}>TEASAUDE · CUIDADO EM REDE</Text>
+        <Text style={styles.heroTitulo}>Cuidado em cada etapa.</Text>
+        <Text style={styles.heroTexto}>
+          Um espaço para famílias e profissionais organizarem o atendimento de
+          crianças e adolescentes neurodivergentes.
+        </Text>
+      </View>
 
-      <TextInput
-        label="Usuário"
-        mode="outlined"
-        value={nomeUsuario}
-        onChangeText={setNomeUsuario}
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
+      <View style={styles.formulario}>
+        <Text style={styles.etiqueta}>ÁREA DE ACESSO</Text>
+        <Text style={styles.titulo}>Entrar no TeaSaude</Text>
+        <Text style={styles.subtitulo}>
+          Use os dados da sua conta para acessar o portal.
+        </Text>
 
-      <TextInput
-        label="Senha"
-        mode="outlined"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry
-      />
+        <TextInput
+          label="Nome de usuário"
+          mode="outlined"
+          value={nomeUsuario}
+          onChangeText={setNomeUsuario}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
 
-      {erro ? <Text style={styles.erro}>{erro}</Text> : null}
+        <TextInput
+          label="Senha"
+          mode="outlined"
+          value={senha}
+          onChangeText={setSenha}
+          secureTextEntry
+        />
 
-      <Button
-        mode="contained"
-        onPress={entrar}
-        loading={carregando}
-        disabled={carregando}
-      >
-        Entrar
-      </Button>
+        {erro ? <Text style={styles.erro}>{erro}</Text> : null}
 
-      <Button
-        mode="text"
-        onPress={() => navigation.navigate("Cadastro")}
-        disabled={carregando}
-      >
-        Ainda não tem conta? Cadastre-se
-      </Button>
-    </View>
+        <Button
+          mode="contained"
+          onPress={entrar}
+          loading={carregando}
+          disabled={carregando}
+        >
+          Entrar
+        </Button>
+
+        <Button
+          mode="text"
+          onPress={() => navigation.navigate("Cadastro")}
+          disabled={carregando}
+        >
+          Primeiro acesso da família? Criar conta
+        </Button>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: "center",
     padding: 24,
     gap: 16,
   },
-  titulo: {
-    textAlign: "center",
+  hero: {
+    backgroundColor: cores.titulo,
+    borderRadius: 16,
+    padding: 20,
+    gap: 6,
+  },
+  heroEtiqueta: {
+    color: cores.destaque,
+    fontSize: 12,
     fontWeight: "bold",
+    letterSpacing: 1,
   },
-  subtitulo: {
-    textAlign: "center",
-    marginBottom: 16,
+  heroTitulo: { color: "#FFFFFF", fontSize: 28, fontWeight: "bold" },
+  heroTexto: { color: "#FFFFFF" },
+  formulario: { gap: 12 },
+  etiqueta: {
+    color: cores.botao,
+    fontSize: 12,
+    fontWeight: "bold",
+    letterSpacing: 1,
   },
+  titulo: { color: cores.titulo, fontSize: 26, fontWeight: "bold" },
+  subtitulo: { marginBottom: 4 },
   erro: {
     color: "#B00020",
   },

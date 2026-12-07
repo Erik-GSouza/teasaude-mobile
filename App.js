@@ -18,6 +18,7 @@ import MedicoInicio from "./src/screens/medico/MedicoInicio";
 import GestorInicio from "./src/screens/gestor/GestorInicio";
 import AgendaGestor from "./src/screens/gestor/AgendaGestor";
 import ProfissionaisGestor from "./src/screens/gestor/ProfissionaisGestor";
+import { tema, cores } from "./src/tema";
 
 const Stack = createNativeStackNavigator();
 
@@ -32,9 +33,16 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <PaperProvider>
+      <PaperProvider theme={tema}>
         <NavigationContainer>
-          <Stack.Navigator>
+          <Stack.Navigator
+            screenOptions={{
+              headerStyle: { backgroundColor: cores.cartao },
+              headerTintColor: cores.titulo,
+              headerTitleStyle: { fontWeight: "bold" },
+              contentStyle: { backgroundColor: cores.fundo },
+            }}
+          >
             {!sessao ? (
               <>
                 <Stack.Screen name="Login" options={{ headerShown: false }}>
@@ -100,7 +108,8 @@ export default function App() {
                 >
                   {(props) => <RevisarSolicitacao {...props} sessao={sessao} />}
                 </Stack.Screen>
-                                <Stack.Screen
+
+                <Stack.Screen
                   name="MeusAgendamentos"
                   options={{ title: "Meus agendamentos" }}
                 >

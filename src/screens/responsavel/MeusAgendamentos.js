@@ -10,11 +10,8 @@ import {
 } from "react-native-paper";
 
 import { apiRequest } from "../../services/api";
-import {
-  separarAgendamentos,
-  textoStatus,
-  formatarDataHora,
-} from "./agendamentoUtils";
+import { separarAgendamentos, formatarDataHora } from "./agendamentoUtils";
+import StatusChip from "../../componentes/StatusChip";
 
 export default function MeusAgendamentos({ navigation, sessao }) {
   const [lista, setLista] = useState([]);
@@ -83,12 +80,12 @@ export default function MeusAgendamentos({ navigation, sessao }) {
               }
             >
               <Card.Content style={styles.cartao}>
+                <StatusChip status={item.status} />
                 <Text variant="titleMedium">
                   {item.pacienteId?.nomeCompleto ?? "Paciente"}
                 </Text>
                 <Text>{item.medicoId?.nomeCompleto ?? "Profissional"}</Text>
                 <Text>{formatarDataHora(item.dataHora)}</Text>
-                <Text style={styles.status}>{textoStatus(item.status)}</Text>
               </Card.Content>
             </Card>
           )}
@@ -103,5 +100,4 @@ const styles = StyleSheet.create({
   lista: { gap: 12 },
   cartao: { gap: 4 },
   erro: { color: "#B00020" },
-  status: { fontWeight: "bold" },
 });
